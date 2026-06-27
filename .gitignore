@@ -1,0 +1,16 @@
+# Node.js
+node_modules/
+
+# Dataset
+yelp_dataset/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

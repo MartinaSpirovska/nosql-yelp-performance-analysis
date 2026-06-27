@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # MongoDB setups
+  mongodb-limited:
+    image: mongo:8.2
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: yelp
+    volumes:
+      - mongodb_limited:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+
+  mongodb-high:
+    image: mongo:8.2
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin123
+      MONGO_INITDB_DATABASE: yelp
+    volumes:
+      - mongodb_high:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4G
+
+  # CouchDB setups
+  couchdb-limited:
+    image: couchdb:3.5.2
+    ports:
+      - "5984:5984"
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: admin123
+    volumes:
+      - couchdb_limited:/opt/couchdb/data
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+
+  couchdb-high:
+    image: couchdb:3.5.2
+    ports:
+      - "5985:5984"
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: admin123
+    volumes:
+      - couchdb_high:/opt/couchdb/data
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 4G
+
+volumes:
+  mongodb_limited:
+  mongodb_high:
+  couchdb_limited:
+  couchdb_high:
