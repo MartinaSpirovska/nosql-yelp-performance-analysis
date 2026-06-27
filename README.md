@@ -79,7 +79,3 @@ https://www.yelp.com/dataset
 * Ajsun Sulejmanturk (221531)
 
 ---
-
-##  License
-
-This repository was created for educational purposes as part of the **NoSQL Databases** course at **FINKI**.
